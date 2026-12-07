@@ -76,23 +76,24 @@ argument to these functions, especially the ones that search for a
 single property&mdash;otherwise, they may spend a long time scanning to the
 end of the buffer, if the property you are interested in does not change.
 </p>
-<p>These functions do not move point; instead, they return a position (or
-<code class="code">nil</code>).  Remember that a position is always between two characters;
-the position returned by these functions is between two characters with
-different properties.
+<p>These functions do not scan text characters, they scan text properties
+and overlays, so they do not move point; instead, they return a position
+(or <code class="code">nil</code>).  Remember that a position is always between two
+characters; the position returned by these functions is between two
+characters with different properties.
 </p>
 <dl class="first-deffn first-defun-alias-first-deffn def-block">
 <dt class="deffn defun-alias-deffn def-line" id="index-next_002dproperty_002dchange"><span class="category-def">Function: </span><span><strong class="def-name">next-property-change</strong> <var class="def-var-arguments">pos &amp;optional object limit</var><a class="copiable-link" href="#index-next_002dproperty_002dchange"> &para;</a></span></dt>
-<dd><p>The function scans the text forward from position <var class="var">pos</var> in the
-string or buffer <var class="var">object</var> until it finds a change in some text
-property, then returns the position of the change.  In other words, it
-returns the position of the first character beyond <var class="var">pos</var> whose
-properties are not identical to those of the character just after
+<dd><p>The function scans the text properties in the string or buffer
+<var class="var">object</var> at or after position <var class="var">pos</var> until it finds a change in
+some text property, then returns the position of the change.  In other
+words, it returns the position of the first character beyond <var class="var">pos</var>
+whose properties are not identical to those of the character just after
 <var class="var">pos</var>.
 </p>
-<p>If <var class="var">limit</var> is non-<code class="code">nil</code>, then the scan ends at position
-<var class="var">limit</var>.  If there is no property change before that point, this
-function returns <var class="var">limit</var>.
+<p>If <var class="var">limit</var> is non-<code class="code">nil</code>, then the function doesn&rsquo;t examine text
+properties at or after position <var class="var">limit</var>.  If there is no property
+change before that point, this function returns <var class="var">limit</var>.
 </p>
 <p>The value is <code class="code">nil</code> if the properties remain unchanged all the way
 to the end of <var class="var">object</var> and <var class="var">limit</var> is <code class="code">nil</code>.  If the value
@@ -115,24 +116,25 @@ which all properties are constant:
 
 <dl class="first-deffn first-defun-alias-first-deffn def-block">
 <dt class="deffn defun-alias-deffn def-line" id="index-previous_002dproperty_002dchange"><span class="category-def">Function: </span><span><strong class="def-name">previous-property-change</strong> <var class="def-var-arguments">pos &amp;optional object limit</var><a class="copiable-link" href="#index-previous_002dproperty_002dchange"> &para;</a></span></dt>
-<dd><p>This is like <code class="code">next-property-change</code>, but scans back from <var class="var">pos</var>
-instead of forward.  If the value is non-<code class="code">nil</code>, it is a position
-less than or equal to <var class="var">pos</var>; it equals <var class="var">pos</var> only if <var class="var">limit</var>
-equals <var class="var">pos</var>.
+<dd><p>This is like <code class="code">next-property-change</code>, but it examines text
+properties at or before <var class="var">pos</var> instead of after it.  If the value is
+non-<code class="code">nil</code>, it is a position less than or equal to <var class="var">pos</var>; it
+equals <var class="var">pos</var> only if <var class="var">limit</var> equals <var class="var">pos</var>.
 </p></dd></dl>
 
 <dl class="first-deffn first-defun-alias-first-deffn def-block">
 <dt class="deffn defun-alias-deffn def-line" id="index-next_002dsingle_002dproperty_002dchange"><span class="category-def">Function: </span><span><strong class="def-name">next-single-property-change</strong> <var class="def-var-arguments">pos prop &amp;optional object limit</var><a class="copiable-link" href="#index-next_002dsingle_002dproperty_002dchange"> &para;</a></span></dt>
-<dd><p>The function scans text for a change in the <var class="var">prop</var> property, then
-returns the position of the change.  The scan goes forward from
+<dd><p>The function looks for a change in the <var class="var">prop</var> property, then returns
+the position of the change.  It examines text properties at or after
 position <var class="var">pos</var> in the string or buffer <var class="var">object</var>.  In other
-words, this function returns the position of the first character
-beyond <var class="var">pos</var> whose <var class="var">prop</var> property differs from that of the
-character just after <var class="var">pos</var>.
+words, this function returns the position of the first character beyond
+<var class="var">pos</var> whose <var class="var">prop</var> property differs from that of the character
+just after <var class="var">pos</var>.
 </p>
-<p>If <var class="var">limit</var> is non-<code class="code">nil</code>, then the scan ends at position
-<var class="var">limit</var>.  If there is no property change before that point,
-<code class="code">next-single-property-change</code> returns <var class="var">limit</var>.
+<p>If <var class="var">limit</var> is non-<code class="code">nil</code>, then the function doesn&rsquo;t examine
+changes in <var class="var">prop</var> property before position <var class="var">limit</var>.  If there is
+no property change before that point, <code class="code">next-single-property-change</code>
+returns <var class="var">limit</var>.
 </p>
 <p>The value is <code class="code">nil</code> if the property remains unchanged all the way to
 the end of <var class="var">object</var> and <var class="var">limit</var> is <code class="code">nil</code>.  If the value is
@@ -142,10 +144,10 @@ equals <var class="var">pos</var> only if <var class="var">limit</var> equals <v
 
 <dl class="first-deffn first-defun-alias-first-deffn def-block">
 <dt class="deffn defun-alias-deffn def-line" id="index-previous_002dsingle_002dproperty_002dchange"><span class="category-def">Function: </span><span><strong class="def-name">previous-single-property-change</strong> <var class="def-var-arguments">pos prop &amp;optional object limit</var><a class="copiable-link" href="#index-previous_002dsingle_002dproperty_002dchange"> &para;</a></span></dt>
-<dd><p>This is like <code class="code">next-single-property-change</code>, but scans back from
-<var class="var">pos</var> instead of forward.  If the value is non-<code class="code">nil</code>, it is a
-position less than or equal to <var class="var">pos</var>; it equals <var class="var">pos</var> only if
-<var class="var">limit</var> equals <var class="var">pos</var>.
+<dd><p>This is like <code class="code">next-single-property-change</code>, but examines changes
+in <var class="var">prop</var> property at or before <var class="var">pos</var> instead of after.  If the
+value is non-<code class="code">nil</code>, it is a position less than or equal to
+<var class="var">pos</var>; it equals <var class="var">pos</var> only if <var class="var">limit</var> equals <var class="var">pos</var>.
 </p></dd></dl>
 
 <dl class="first-deffn first-defun-alias-first-deffn def-block">
@@ -162,9 +164,9 @@ the next address at which either kind of property changes.
 
 <dl class="first-deffn first-defun-alias-first-deffn def-block">
 <dt class="deffn defun-alias-deffn def-line" id="index-previous_002dchar_002dproperty_002dchange"><span class="category-def">Function: </span><span><strong class="def-name">previous-char-property-change</strong> <var class="def-var-arguments">pos &amp;optional limit</var><a class="copiable-link" href="#index-previous_002dchar_002dproperty_002dchange"> &para;</a></span></dt>
-<dd><p>This is like <code class="code">next-char-property-change</code>, but scans back from
-<var class="var">pos</var> instead of forward, and returns the minimum buffer
-position if no change is found.
+<dd><p>This is like <code class="code">next-char-property-change</code>, but it examines overlay
+and text properties at or before <var class="var">pos</var> instead of after it, and
+returns the minimum buffer position if no change is found.
 </p></dd></dl>
 
 <dl class="first-deffn first-defun-alias-first-deffn def-block">
@@ -180,9 +182,10 @@ text-properties are considered.
 
 <dl class="first-deffn first-defun-alias-first-deffn def-block">
 <dt class="deffn defun-alias-deffn def-line" id="index-previous_002dsingle_002dchar_002dproperty_002dchange"><span class="category-def">Function: </span><span><strong class="def-name">previous-single-char-property-change</strong> <var class="def-var-arguments">pos prop &amp;optional object limit</var><a class="copiable-link" href="#index-previous_002dsingle_002dchar_002dproperty_002dchange"> &para;</a></span></dt>
-<dd><p>This is like <code class="code">next-single-char-property-change</code>, but scans back
-from <var class="var">pos</var> instead of forward, and returns the minimum valid
-position in <var class="var">object</var> if no change is found.
+<dd><p>This is like <code class="code">next-single-char-property-change</code>, but examines
+overlay and text properties at or before <var class="var">pos</var> instead of after it,
+and returns the minimum valid position in <var class="var">object</var> if no change is
+found.
 </p></dd></dl>
 
 <dl class="first-deffn first-defun-alias-first-deffn def-block">
@@ -209,15 +212,17 @@ buffer to scan.  Positions are relative to <var class="var">object</var>.  The d
 for <var class="var">object</var> is the current buffer.
 </p></dd></dl>
 
+<p>The following two functions are different from the ones described
+above, in that they are modeled after <code class="code">search-forward</code>
+(see <a class="pxref" href="String-Search.html">Searching for Strings</a>) and friends: they do move point, but they also
+return a structure that describes the match instead of returning it in
+<code class="code">match-beginning</code> and friends.
+</p>
 <dl class="first-deffn first-defun-alias-first-deffn def-block">
 <dt class="deffn defun-alias-deffn def-line" id="index-text_002dproperty_002dsearch_002dforward"><span class="category-def">Function: </span><span><strong class="def-name">text-property-search-forward</strong> <var class="def-var-arguments">prop &amp;optional value predicate not-current</var><a class="copiable-link" href="#index-text_002dproperty_002dsearch_002dforward"> &para;</a></span></dt>
 <dd><p>Search for the next region of text whose property <var class="var">prop</var> is a
 match for <var class="var">value</var> (which defaults to <code class="code">nil</code>), according to
 <var class="var">predicate</var>.
-</p>
-<p>This function is modeled after <code class="code">search-forward</code> (see <a class="pxref" href="String-Search.html">Searching for Strings</a>) and friends, in that it moves point, but it also returns a
-structure that describes the match instead of returning it in
-<code class="code">match-beginning</code> and friends.
 </p>
 <p>If the text property whose value is a match can&rsquo;t be found, the
 function returns <code class="code">nil</code>.  If it&rsquo;s found, point is placed at the
