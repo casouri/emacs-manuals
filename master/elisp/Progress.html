@@ -221,7 +221,7 @@ You can rewrite the previous example with this macro as follows:
 </dd></dl>
 
 <dl class="first-deffn first-defmac-alias-first-deffn def-block">
-<dt class="deffn defmac-alias-deffn def-line" id="index-with_002ddelayed_002dmessage"><span class="category-def">Macro: </span><span><strong class="def-name">with-delayed-message</strong> <var class="def-var-arguments">(timeout message) body&hellip;</var><a class="copiable-link" href="#index-with_002ddelayed_002dmessage"> &para;</a></span></dt>
+<dt class="deffn defmac-alias-deffn def-line" id="index-with_002ddelayed_002dmessage"><span class="category-def">Macro: </span><span><strong class="def-name">with-delayed-message</strong> <var class="def-var-arguments">(timeout message &amp;optional temp) body&hellip;</var><a class="copiable-link" href="#index-with_002ddelayed_002dmessage"> &para;</a></span></dt>
 <dd><p>Sometimes it&rsquo;s unclear whether an operation will take a long time to
 execute or not, or it can be inconvenient to implement a progress
 reporter.  This macro can be used in those situations.
@@ -239,6 +239,20 @@ the return value of the macro.
 </p>
 <p>The <var class="var">message</var> element is evaluated before <var class="var">body</var>, and is
 always evaluated, whether the message is displayed or not.
+</p>
+<p>If the optional argument <var class="var">temp</var> is not <code class="code">nil</code>, the previous
+message will be restored after <var class="var">body</var> finishes:
+</p>
+<div class="example">
+<pre class="example-preformatted">(with-delayed-message (2 &quot;Delayed!&quot; t)
+  (message nil)  ; clear echo area
+  (dotimes (_ 5)
+    (sleep-for 1)
+    (sit-for 0)))
+</pre></div>
+
+<p>In this example, the message will be shown temporarily, but after the
+body finishes, the echo area will be cleared again.
 </p></dd></dl>
 
 </div>
