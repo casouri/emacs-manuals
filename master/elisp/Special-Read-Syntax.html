@@ -67,8 +67,7 @@ special hash notations.
 </p>
 </dd>
 <dt>&lsquo;<samp class="samp">##</samp>&rsquo;</dt>
-<dd><p>The printed representation of an interned symbol whose name is an
-empty string (see <a class="pxref" href="Symbol-Type.html">Symbol Type</a>).
+<dd><p>The interned symbol whose name is an empty string (see <a class="pxref" href="Symbol-Type.html">Symbol Type</a>).
 </p>
 </dd>
 <dt>&lsquo;<samp class="samp">#'</samp>&rsquo;</dt>
@@ -76,14 +75,19 @@ empty string (see <a class="pxref" href="Symbol-Type.html">Symbol Type</a>).
 </p>
 </dd>
 <dt>&lsquo;<samp class="samp">#:</samp>&rsquo;</dt>
-<dd><p>The printed representation of an uninterned symbol whose name is
-<var class="var">foo</var> is &lsquo;<samp class="samp">#:<var class="var">foo</var></samp>&rsquo; (see <a class="pxref" href="Symbol-Type.html">Symbol Type</a>).
+<dd><p>&lsquo;<samp class="samp">#:<var class="var">foo</var></samp>&rsquo; is an uninterned symbol whose name is <var class="var">foo</var>
+(see <a class="pxref" href="Symbol-Type.html">Symbol Type</a>).
 </p>
 </dd>
-<dt>&lsquo;<samp class="samp">#N</samp>&rsquo;</dt>
+<dt>&lsquo;<samp class="samp">#_</samp>&rsquo;</dt>
+<dd><p>Read and intern a symbol with shorthand expansion disabled
+(see <a class="pxref" href="Shorthands.html">Shorthands</a>).
+</p>
+</dd>
+<dt>&lsquo;<samp class="samp">#<var class="var">n</var></samp>&rsquo;</dt>
 <dd><p>When printing circular structures, this construct is used to represent
-where the structure loops back onto itself, and &lsquo;<samp class="samp">N</samp>&rsquo; is the
-starting list count:
+where the structure loops back onto itself, and <var class="var">n</var> is the starting
+list count:
 </p>
 <div class="example lisp">
 <pre class="lisp-preformatted">(let ((a (list 1)))
@@ -92,23 +96,28 @@ starting list count:
 </pre></div>
 
 </dd>
-<dt>&lsquo;<samp class="samp">#N=</samp>&rsquo;</dt>
-<dt>&lsquo;<samp class="samp">#N#</samp>&rsquo;</dt>
-<dd><p>&lsquo;<samp class="samp">#N=</samp>&rsquo; gives the name to an object, and &lsquo;<samp class="samp">#N#</samp>&rsquo; represents that
-object, so when reading back the object, they will be the same object
-instead of copies (see <a class="pxref" href="Circular-Objects.html">Read Syntax for Circular Objects</a>).
+<dt>&lsquo;<samp class="samp">#<var class="var">n</var>=</samp>&rsquo;</dt>
+<dt>&lsquo;<samp class="samp">#<var class="var">n</var>#</samp>&rsquo;</dt>
+<dd><p>&lsquo;<samp class="samp">#<var class="var">n</var>=</samp>&rsquo; gives the name to an object, and &lsquo;<samp class="samp">#<var class="var">n</var>#</samp>&rsquo;
+represents that object, so when reading back the object, they will be
+the same object instead of copies (see <a class="pxref" href="Circular-Objects.html">Read Syntax for Circular Objects</a>).
 </p>
 </dd>
-<dt>&lsquo;<samp class="samp">#xN</samp>&rsquo;</dt>
-<dd><p>&lsquo;<samp class="samp">N</samp>&rsquo; represented as a hexadecimal number (&lsquo;<samp class="samp">#x2a</samp>&rsquo;).
+<dt>&lsquo;<samp class="samp">#x<var class="var">n</var></samp>&rsquo;</dt>
+<dd><p>Read <var class="var">n</var> as a number represented in hexadecimal (&lsquo;<samp class="samp">#x2a</samp>&rsquo;).
 </p>
 </dd>
-<dt>&lsquo;<samp class="samp">#oN</samp>&rsquo;</dt>
-<dd><p>&lsquo;<samp class="samp">N</samp>&rsquo; represented as an octal number (&lsquo;<samp class="samp">#o52</samp>&rsquo;).
+<dt>&lsquo;<samp class="samp">#o<var class="var">n</var></samp>&rsquo;</dt>
+<dd><p>Read <var class="var">n</var> as a number represented in octal (&lsquo;<samp class="samp">#o52</samp>&rsquo;).
 </p>
 </dd>
-<dt>&lsquo;<samp class="samp">#bN</samp>&rsquo;</dt>
-<dd><p>&lsquo;<samp class="samp">N</samp>&rsquo; represented as a binary number (&lsquo;<samp class="samp">#b101010</samp>&rsquo;).
+<dt>&lsquo;<samp class="samp">#b<var class="var">n</var></samp>&rsquo;</dt>
+<dd><p>Read <var class="var">n</var> as a number represented in binary (&lsquo;<samp class="samp">#b101010</samp>&rsquo;).
+</p>
+</dd>
+<dt>&lsquo;<samp class="samp">#<var class="var">radix</var>r<var class="var">n</var></samp>&rsquo;</dt>
+<dd><p>Read <var class="var">n</var> as a number represented in base <var class="var">radix</var>
+(&lsquo;<samp class="samp">#24r1i</samp>&rsquo;).
 </p>
 </dd>
 <dt>&lsquo;<samp class="samp">#(&hellip;)</samp>&rsquo;</dt>
@@ -119,8 +128,21 @@ instead of copies (see <a class="pxref" href="Circular-Objects.html">Read Syntax
 <dd><p>A char table (see <a class="pxref" href="Char_002dTable-Type.html">Char-Table Type</a>).
 </p>
 </dd>
+<dt>&lsquo;<samp class="samp">#[&hellip;]</samp>&rsquo;</dt>
+<dd><p>A closure (see <a class="pxref" href="Closure-Type.html">Closure Function Type</a>). This is used in byte-compiled files,
+and is not meant to be used in Emacs Lisp source files.
+</p>
+</dd>
+<dt>&lsquo;<samp class="samp">#&amp;<var class="var">n</var>&quot;&quot;</samp>&rsquo;</dt>
+<dd><p>A bool vector of length <var class="var">n</var> (see <a class="pxref" href="Bool_002dVector-Type.html">Bool-Vector Type</a>).
+</p>
+</dd>
 <dt>&lsquo;<samp class="samp">#s(hash-table &hellip;)</samp>&rsquo;</dt>
 <dd><p>A hash table (see <a class="pxref" href="Hash-Table-Type.html">Hash Table Type</a>).
+</p>
+</dd>
+<dt>&lsquo;<samp class="samp">#s(&hellip;)</samp>&rsquo;</dt>
+<dd><p>A record (see <a class="pxref" href="Record-Type.html">Record Type</a>).
 </p>
 </dd>
 <dt>&lsquo;<samp class="samp">?C</samp>&rsquo;</dt>
@@ -132,8 +154,8 @@ instead of copies (see <a class="pxref" href="Circular-Objects.html">Read Syntax
 files.
 </p>
 </dd>
-<dt>&lsquo;<samp class="samp">#@N</samp>&rsquo;</dt>
-<dd><p>Skip the next &lsquo;<samp class="samp">N</samp>&rsquo; characters (see <a class="pxref" href="Comments.html">Comments</a>).  This is used in
+<dt>&lsquo;<samp class="samp">#@<var class="var">n</var></samp>&rsquo;</dt>
+<dd><p>Skip the next <var class="var">n</var> characters (see <a class="pxref" href="Comments.html">Comments</a>).  This is used in
 byte-compiled files, and is not meant to be used in Emacs Lisp source
 files.
 </p>
