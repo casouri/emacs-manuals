@@ -80,28 +80,37 @@ example for a GNU system:
 <div class="example">
 <pre class="example-preformatted">Fatal error 11: Segmentation fault
 Backtrace:
-emacs[0x5094e4]
-emacs[0x4ed3e6]
-emacs[0x4ed504]
-/lib64/libpthread.so.0[0x375220efe0]
-/lib64/libpthread.so.0(read+0xe)[0x375220e08e]
-emacs[0x509af6]
-emacs[0x5acc26]
+emacs(+0x238da0) [0x564e1eaf1da0]
+emacs(+0xcee84) [0x564e1e987e84]
+emacs(+0xcf4ad) [0x564e1e9884ad]
+emacs(+0xcf4b4) [0x564e1e9884b4]
+emacs(+0x237859) [0x564e1eaf0859]
+/lib64/libc.so.6(+0x940f0) [0x7f166fc940f0]
+/lib64/libc.so.6(+0xefcec) [0x7f166fcefcec]
+/lib64/libc.so.6(gsignal+0x1e) [0x7f166fc93fce]
+/lib64/libc.so.6(abort+0x26) [0x7f166fc7b437]
+emacs(+0xd2551) [0x564e1e98b551]
+emacs(+0x2ae676) [0x564e1eb67676]
 ...
 </pre></div>
 
 <p>The number &lsquo;<samp class="samp">11</samp>&rsquo; is the system signal number corresponding to the
-crash&mdash;in this case a segmentation fault.  The hexadecimal numbers
-are program addresses, which can be associated with source code lines
-using a debugging tool.  For example, the GDB command
-&lsquo;<samp class="samp">list *0x509af6</samp>&rsquo; prints the source-code lines corresponding to
-the &lsquo;<samp class="samp">emacs[0x509af6]</samp>&rsquo; entry.  If your system has the
+crash&mdash;in this case a segmentation fault.  If your system has the
 <code class="command">addr2line</code> utility, the following shell command outputs a
-backtrace with source-code line numbers:
+more-useful backtrace:
 </p>
 <div class="example">
-<pre class="example-preformatted">sed -n 's/.*\[\(.*\)]$/\1/p' <var class="var">backtrace</var> |
-  addr2line -C -f -i -p -e <var class="var">bindir</var>/<var class="var">emacs-binary</var>
+<pre class="example-preformatted"># Run this script in the same directory that you ran Emacs.
+emacs=<var class="var">bindir</var>/<var class="var">emacs-binary</var>
+sed -En '
+  s/^([^ (&quot;]+)\(\+(0x[[:xdigit:]]+)\).*/\1 \2/p
+  s/^([^ (&quot;]+)\([^)]*\) \[(0x[[:xdigit:]]+)].*/\1 \2/p
+' <var class="var">backtrace</var> |
+while read -r obj addr; do
+  case $obj in &quot;${emacs##*/}&quot;) file=$emacs;; *) file=$obj;; esac
+  printf '%s (%s): %s\n' &quot;$obj&quot; &quot;$addr&quot; \
+    &quot;$(addr2line -Cfip -e &quot;$file&quot; &quot;$addr&quot; | paste -sd ' ')&quot;
+done
 </pre></div>
 
 <p>On MS-Windows, the backtrace looks somewhat differently, for example:
@@ -116,11 +125,12 @@ backtrace with source-code line numbers:
 ...
 </pre></div>
 
-<p>Therefore, the filtering via <code class="command">sed</code> is not required, and the
+<p>Therefore, the filtering via <code class="command">sed</code>
+and the shell is not required, and the
 command to show the source-code line number is
 </p>
 <div class="example">
-<pre class="example-preformatted"> addr2line -C -f -i -p -e <var class="var">bindir</var>/<var class="var">emacs-binary</var> &lt; <var class="var">backtrace</var>
+<pre class="example-preformatted">addr2line -Cfip -e <var class="var">bindir</var>/<var class="var">emacs-binary</var> &lt; <var class="var">backtrace</var>
 </pre></div>
 
 <p>Here, <var class="var">backtrace</var> is the name of a text file containing a copy of
