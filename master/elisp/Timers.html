@@ -124,7 +124,12 @@ arguments <var class="var">args</var> at time <var class="var">time</var>.  If <
 <var class="var">repeat</var> seconds after <var class="var">time</var>.  If <var class="var">repeat</var> is <code class="code">nil</code>,
 the timer runs only once.
 </p>
-<p><var class="var">time</var> may specify an absolute or a relative time.
+<p>If <var class="var">time</var> is a number, it specifies a time relative to the current time.
+If it is some other Lisp time value, it specifies an absolute time;
+for example, <code class="code">nil</code> means the current time.
+Because <code class="code">encode-time</code> typically returns an integer, callers employing
+<code class="code">encode-time</code> should use an expression like <code class="code">(time-convert
+(encode-time ...))</code> to convert the integer to a non-numeric Lisp timestamp.
 </p>
 <p>Absolute times may be specified using a string with a limited variety
 of formats, and are taken to be times <em class="emph">today</em>, even if already in
